@@ -44,34 +44,5 @@ Trunk ports: the uplink to the router and the link between the two switches. In 
 
 The second router link (to SW1) is intentionally shut down. It is reserved for a later High Availability lab.
 
-## Configuration
 
-Full device configs are in the `configs/` folder.
-
-### Switches (SW0 and SW1)
-
-```cisco
-hostname SW0
-!
-vlan 10
- name HR
-vlan 20
- name IT
-vlan 30
- name Sales
-vlan 100
- name Voice
-exit
-!
-interface range fa0/1-2
- switchport mode access
- switchport access vlan 10
- switchport voice vlan 100
-interface fa0/3
- switchport mode access
- switchport access vlan 20
- switchport voice vlan 100
-interface range fa0/4-5
- switchport mode trunk
-end
 write memory
