@@ -1,0 +1,40 @@
+# 🌐 Networking Labs
+
+This folder contains hands-on networking labs covering routing,
+switching, VLANs, and core network protocols.
+
+Each lab is documented with a clear objective, environment,
+topology, implementation steps, and verification results.
+
+---
+
+## 📚 Labs
+
+| # | Lab | Description |
+|---|-----|-------------|
+| 01 | [VLAN Configuration](./01-VLAN-Configuration) | Creating and managing VLANs on Cisco switches |
+| 02 | [Inter-VLAN Routing](./02-Inter-VLAN-Routing) | Routing between VLANs using Router-on-a-Stick |
+| 03 | [Static Routing](./03-Static-Routing) | Configuring static routes between networks |
+| 04 | [OSPF Routing](./04-OSPF-Routing) | Configuring OSPF dynamic routing |
+| 05 | [DHCP Configuration](./05-DHCP-Configuration) | Configuring DHCP server on a router |
+
+---
+
+## 🛠️ Tools Used
+
+- Cisco Packet Tracer
+- GNS3 / EVE-NG
+- Cisco IOS CLI
+
+---
+
+## 📖 How to Read a Lab
+
+Each lab folder contains a `README.md` with:
+
+- Objective — what the lab demonstrates
+- Environment — tools, versions, and devices used
+- Network Topology — diagram of the setup
+- Implementation Steps — key configuration steps
+- Results — verification and evidence
+- What I Learned — key takeaways
