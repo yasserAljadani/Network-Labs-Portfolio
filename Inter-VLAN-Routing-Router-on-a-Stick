@@ -1,0 +1,77 @@
+# Small Business Network: VLANs, Inter-VLAN Routing, DHCP and IP Telephony
+
+A Cisco Packet Tracer lab that builds a segmented small business network with two switches, router-on-a-stick, DHCP, and a Cisco IP telephony system (CME). The lab includes a real troubleshooting case.
+
+## Features
+- 3 department VLANs (HR, IT, Sales) plus a dedicated Voice VLAN
+- 802.1Q trunking between switches and the router
+- Router-on-a-stick inter-VLAN routing
+- DHCP pools per VLAN with reserved address ranges
+- Cisco IP phones registered to Cisco Unified Communications Manager Express (CME)
+- Each PC connected through its IP phone (daisy-chained)
+
+## Topology
+![Topology](images/topology.png)
+
+| Device | Model | Role |
+|---|---|---|
+| R1 | Cisco 2811 | Gateway, DHCP server, telephony server (CME) |
+| SW0, SW1 | Cisco 2960 | Access switches |
+| 6 phones | Cisco 7960 | One per user |
+| 6 PCs | PC-PT | Connected via the phone's PC port |
+
+> Note: the Cisco 2911 in Packet Tracer does not support `telephony-service`, so a 2811 is used. The 2811 uses FastEthernet interfaces (`fa0/0`).
+
+## Addressing
+
+| VLAN | Name | Network | Gateway |
+|---|---|---|---|
+| 10 | HR | 192.168.10.0/24 | 192.168.10.1 |
+| 20 | IT | 192.168.20.0/24 | 192.168.20.1 |
+| 30 | Sales | 192.168.30.0/24 | 192.168.30.1 |
+| 100 | Voice | 192.168.100.0/24 | 192.168.100.1 |
+
+Addresses .1 to .20 in every network are reserved. DHCP hands out addresses starting at .21.
+
+| Switch | Ports | Data VLAN | Voice VLAN |
+|---|---|---|---|
+| SW0 | Fa0/1-2 | 10 (HR) | 100 |
+| SW0 | Fa0/3 | 20 (IT) | 100 |
+| SW1 | Fa0/1 | 20 (IT) | 100 |
+| SW1 | Fa0/2-3 | 30 (Sales) | 100 |
+
+Trunk ports: the uplink to the router and the link between the two switches. In my build these cables were on Fa0/4 and Fa0/5 of each switch. Adjust the interface numbers to match your cabling.
+
+The second router link (to SW1) is intentionally shut down. It is reserved for a later High Availability lab.
+
+## Configuration
+
+Full device configs are in the `configs/` folder.
+
+### Switches (SW0 and SW1)
+
+```cisco
+hostname SW0
+!
+vlan 10
+ name HR
+vlan 20
+ name IT
+vlan 30
+ name Sales
+vlan 100
+ name Voice
+exit
+!
+interface range fa0/1-2
+ switchport mode access
+ switchport access vlan 10
+ switchport voice vlan 100
+interface fa0/3
+ switchport mode access
+ switchport access vlan 20
+ switchport voice vlan 100
+interface range fa0/4-5
+ switchport mode trunk
+end
+write memory
